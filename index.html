@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Во что играть в 2027 году? — Настольников</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#101c2b;
+  --panel:#1b2b3d;
+  --gold:#f2c879;
+  --red:#bd5554;
+  --green:#6d9d83;
+  --text:#fff8e9;
+  --muted:#bdc9d1;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:24px 15px 50px;
+  font-family:Manrope,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 10%,#28465a,transparent 35%),
+    radial-gradient(circle at 90% 90%,#4a3037,transparent 30%),
+    var(--bg);
+}
+
+.snow {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.3;
+  z-index:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,white 50%,transparent),
+    radial-gradient(2px 2px at 80px 120px,white 50%,transparent),
+    radial-gradient(3px 3px at 150px 70px,white 50%,transparent);
+  background-size:200px 180px;
+  animation:snow 12s linear infinite;
+}
+
+@keyframes snow {
+  to { background-position:100px 300px; }
+}
+
+.container {
+  max-width:760px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+.header {
+  text-align:center;
+  margin:20px 0 30px;
+}
+
+.logo {
+  color:var(--gold);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.header h1 {
+  font-size:clamp(32px,7vw,50px);
+  line-height:1.13;
+  color:var(--gold);
+  margin:18px 0;
+}
+
+.header p {
+  max-width:560px;
+  margin:auto;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.7;
+}
+
+.card {
+  background:rgba(27,43,61,.97);
+  border:1px solid rgba(242,200,121,.3);
+  border-radius:22px;
+  padding:clamp(20px,5vw,38px);
+  box-shadow:0 20px 60px #0005;
+}
+
+.decoration {
+  text-align:center;
+  font-size:30px;
+  margin-bottom:18px;
+}
+
+.progress-info {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:10px;
+}
+
+.progress {
+  height:7px;
+  background:#35485a;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:30px;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:var(--gold);
+  transition:width .3s;
+}
+
+.question {
+  font-size:clamp(21px,4vw,27px);
+  line-height:1.4;
+  margin:0 0 12px;
+}
+
+.hint {
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:25px;
+  line-height:1.6;
+}
+
+.answers {
+  display:grid;
+  gap:12px;
+}
+
+.answer {
+  background:#263a4d;
+  color:var(--text);
+  border:1px solid #43586b;
+  border-radius:13px;
+  padding:16px 18px;
+  text-align:left;
+  font:inherit;
+  font-size:15px;
+  line-height:1.5;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.answer:hover {
+  border-color:var(--gold);
+  background:#34495c;
+  transform:translateY(-2px);
+}
+
+button:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+
+.hidden { display:none !important; }
+
+.result {
+  text-align:center;
+}
+
+.result-label {
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.result h2 {
+  color:var(--gold);
+  font-size:clamp(27px,5vw,38px);
+  margin:12px 0;
+}
+
+/* Иллюстрации результатов */
+
+.art {
+  position:relative;
+  height:230px;
+  border-radius:18px;
+  margin:20px 0;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  border:1px solid #ffffff35;
+  background:
+    radial-gradient(circle at 50% 40%,#ffffff25,transparent 55%),
+    linear-gradient(135deg,#263f58,#101c2b);
+}
+
+.art::before,
+.art::after {
+  content:"✦";
+  position:absolute;
+  color:#f2c879;
+  font-size:35px;
+  opacity:.7;
+}
+
+.art::before { top:15px;left:20px; }
+.art::after { bottom:15px;right:20px; }
+
+.art-icon {
+  font-size:100px;
+  filter:drop-shadow(0 10px 15px #0008);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform:translateY(-8px); }
+}
+
+.art-name {
+  font-size:18px;
+  font-weight:800;
+  color:var(--gold);
+  margin-top:10px;
+}
+
+.art.dnd { background:linear-gradient(135deg,#743c35,#17283c); }
+.art.pathfinder { background:linear-gradient(135deg,#795d32,#17283c); }
+.art.wfrp { background:linear-gradient(135deg,#51412d,#17283c); }
+.art.vampire { background:linear-gradient(135deg,#5b202c,#17283c); }
+.art.wod { background:linear-gradient(135deg,#343a5c,#111b2b); }
+.art.cthulhu { background:linear-gradient(135deg,#17505a,#111b2b); }
+.art.shadowrun { background:linear-gradient(135deg,#174a68,#171b38); }
+.art.genesis { background:linear-gradient(135deg,#493c75,#17283c); }
+.art.savage { background:linear-gradient(135deg,#8b4926,#17283c); }
+
+.result-description {
+  text-align:left;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.result-description p { margin:12px 0; }
+
+.buttons {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px;
+}
+
+.action {
+  border-radius:12px;
+  padding:14px 12px;
+  font:inherit;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.primary {
+  background:var(--gold);
+  color:#26303b;
+  border:1px solid var(--gold);
+}
+
+.primary:hover { background:#ffe0a2; }
+
+.secondary {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+}
+
+.secondary:hover { background:#f2c87918; }
+
+.comment-box {
+  margin-top:25px;
+  padding:20px;
+  border:1px solid #f2c87955;
+  border-radius:15px;
+  background:#263a4d;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.comment-box strong { color:var(--gold); }
+
+.gallery {
+  margin-top:30px;
+}
+
+.gallery h3 {
+  color:var(--gold);
+  text-align:center;
+  font-size:17px;
+  margin-bottom:16px;
+}
+
+.system-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.system-card {
+  background:#263a4d;
+  border:1px solid #43586b;
+  border-radius:12px;
+  padding:14px 6px;
+  text-align:center;
+  min-width:0;
+}
+
+.system-card .emoji {
+  font-size:35px;
+  display:block;
+  margin-bottom:7px;
+}
+
+.system-card span:last-child {
+  font-size:12px;
+  font-weight:700;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  margin-top:25px;
+}
+
+@media(max-width:480px) {
+  .buttons { grid-template-columns:1fr; }
+  .system-grid { grid-template-columns:repeat(3,1fr); }
+  .art { height:190px; }
+  .art-icon { font-size:80px; }
+}
+</style>
+</head>
+
+<body>
+<div class="snow"></div>
+
+<div class="container">
+
+<header class="header">
+  <div class="logo">🎲 НАСТОЛЬНИКОВ 🎲</div>
+  <h1>Во что играть<br>в 2027 году?</h1>
+  <p>
+    Новый год — время чудес, новых начинаний
+    и обещаний наконец-то начать ту самую кампанию.
+    Но какую НРИ-систему стоит попробовать именно тебе?
+    Давай выясним!
+  </p>
+  <div style="font-size:35px;margin-top:18px">🎄 ✨ 🎁</div>
+</header>
+
+<main class="card">
+
+<section id="quiz">
+
+  <div class="progress-info">
+    <span id="question-number">Вопрос 1 из 10</span>
+    <span id="percentage">10%</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <h2 class="question" id="question"></h2>
+  <p class="hint" id="hint"></p>
+  <div class="answers" id="answers"></div>
+
+</section>
+
+<section id="result-screen" class="result hidden">
+
+  <div class="decoration">🎉 🥂 🎉</div>
+
+  <div class="result-label">Твоё приключение 2027 года</div>
+
+  <div class="art" id="result-art">
+    <div class="art-icon" id="result-icon"></div>
+    <div class="art-name" id="art-name"></div>
+  </div>
+
+  <h2 id="result-title"></h2>
+
+  <div class="result-description" id="result-description"></div>
+
+  <div class="buttons">
+    <button class="action primary" onclick="shareResult()">
+      📤 Поделиться результатом
+    </button>
+
+    <button class="action secondary" onclick="restartQuiz()">
+      🔄 Пройти ещё раз
+    </button>
+  </div>
+
+  <div id="share-status" class="hint" aria-live="polite"></div>
+
+  <div class="comment-box">
+    💡 <strong>А теперь самое интересное!</strong>
+    <br>
+    Напиши в комментариях к посту, что тебе выпало
+    и совпало ли это с твоими ожиданиями.
+    <br><br>
+    Возможно, именно в 2027 году ты найдёшь
+    свою новую любимую НРИ-систему! 🎲
+  </div>
+
+</section>
+
+</main>
+
+<section class="gallery">
+  <h3>🎲 Все возможные результаты теста</h3>
+  <div class="system-grid" id="system-gallery"></div>
+</section>
+
+<footer class="footer">
+  Сделано с любовью к кубикам, историям и хорошей компании ❤️
+  <br>
+  © Настольников | Новогодний выпуск 2027
+</footer>
+
+</div>
+
+<script>
+
+// Результаты теста
+
+const systems = {
+
+  dnd: {
+    title:"Dungeons & Dragons",
+    short:"D&D",
+    icon:"🐉",
+    description:`
+      <p>Похоже, в новом году тебе хочется стать настоящим героем!
+      Желательно с мечом, магией, верными друзьями
+      и хотя бы одной возможностью спасти мир.</p>
+      <p><b>Твой выбор — DnD.</b></p>
+      <p>Исследуй подземелья, сражайся с драконами,
+      спасай принцесс (или не спасай, это твоё дело)
+      и собирай сомнительные магические артефакты.</p>
+      <p>Тебе подойдёт система, где приключения,
+      командная работа и героические поступки стоят на первом месте.</p>
+    `
+  },
+
+  pathfinder: {
+    title:"Pathfinder",
+    short:"Pathfinder",
+    icon:"⚔️",
+    description:`
+      <p>Ты не просто хочешь приключений.
+      Ты хочешь разобраться, почему твой персонаж
+      делает именно столько урона и как получить ещё +2 к броску.</p>
+      <p><b>Твой выбор — Pathfinder.</b></p>
+      <p>Здесь найдётся место для продуманной тактики,
+      интересного развития персонажа и множества
+      способов решить одну и ту же проблему.</p>
+      <p>Готовься изучать способности. Их будет много.
+      Очень много. С Новым годом!</p>
+    `
+  },
+
+  wfrp: {
+    title:"Warhammer Fantasy Roleplay",
+    short:"WFRP",
+    icon:"🍺",
+    description:`
+      <p>Тебе не нужны золотые дворцы и титулы великих героев.
+      Достаточно крыши над головой, целых конечностей
+      и возможности пережить очередной рабочий день.</p>
+      <p><b>Твой выбор — WFRP.</b></p>
+      <p>Мрачное фэнтези, грязные улицы, подозрительные трактиры,
+      опасные культы и совершенно обычные люди,
+      которым почему-то приходится спасать мир.</p>
+      <p>Возможно, в этом году ты наконец-то станешь
+      тем самым героем, который не умер от случайной крысы.</p>
+    `
+  },
+
+  vampire: {
+    title:"Вампиры: Маскарад",
+    short:"Вампиры",
+    icon:"🧛",
+    description:`
+      <p>Ты хочешь красивой жизни, интриг, власти
+      и возможности сказать окружающим:
+      «Ты просто не понимаешь, как всё устроено».</p>
+      <p><b>Твой выбор — Вампиры: Маскарад.</b></p>
+      <p>Политические игры, тайные общества,
+      борьба за влияние и сложные моральные выборы.
+      А ещё ночная жизнь, в которой утро — не самая
+      приятная часть суток.</p>
+      <p>Главное — не забывай про приглашения.
+      И про то, что солнце тебе теперь не друг.</p>
+    `
+  },
+
+  wod: {
+    title:"Мир Тьмы",
+    short:"Мир Тьмы",
+    icon:"🌑",
+    description:`
+      <p>Тебе кажется, что за обычной жизнью
+      скрывается что-то гораздо более странное?
+      И что обычные люди далеко не всегда те,
+      за кого себя выдают?</p>
+      <p><b>Твой выбор — Мир Тьмы.</b></p>
+      <p>Здесь можно рассказывать истории о сверхъестественном,
+      личных драмах, тайнах и существах,
+      которые пытаются жить среди людей.</p>
+      <p>Тебе нравятся загадки, непростые персонажи
+      и истории, в которых не всегда бывает счастливый конец.</p>
+    `
+  },
+
+  cthulhu: {
+    title:"Зов Ктулху",
+    short:"Зов Ктулху",
+    icon:"🐙",
+    description:`
+      <p>Ты любишь загадки, расследования
+      и истории, после которых хочется проверить,
+      закрыта ли входная дверь.</p>
+      <p><b>Твой выбор — Зов Ктулху.</b></p>
+      <p>Здесь не обязательно быть великим воином.
+      Иногда достаточно быть человеком,
+      который случайно нашёл старую книгу
+      и теперь очень жалеет, что умеет читать.</p>
+      <p>Расследуй тайны, собирай улики,
+      ищи ответы и постарайся сохранить рассудок.
+      Удачи. Она тебе понадобится.</p>
+    `
+  },
+
+  shadowrun: {
+    title:"Shadowrun",
+    short:"Shadowrun",
+    icon:"🤖",
+    description:`
+      <p>Тебе хочется будущего, в котором технологии
+      шагнули далеко вперёд, корпорации управляют миром,
+      а магия почему-то никуда не делась.</p>
+      <p><b>Твой выбор — Shadowrun.</b></p>
+      <p>Киберпанк, хакеры, маги, наёмники,
+      опасные задания и большие деньги.
+      Правда, последнее обычно достаётся не тебе.</p>
+      <p>Собирай команду, планируй ограбления
+      и постарайся не оставить цифровых следов.</p>
+    `
+  },
+
+  genesis: {
+    title:"Genesis",
+    short:"Genesis",
+    icon:"✨",
+    description:`
+      <p>Ты не хочешь подстраиваться под чужие истории.
+      Тебе интереснее, когда сама система
+      помогает создавать приключения и необычные миры.</p>
+      <p><b>Твой выбор — Genesis.</b></p>
+      <p>Тебе стоит попробовать универсальный подход
+      к ролевым приключениям, где на первом месте
+      оказывается история, а не необходимость
+      вписываться в один привычный жанр.</p>
+      <p>В новом году самое время открыть
+      что-то новое и посмотреть, куда заведёт фантазия!</p>
+    `
+  },
+
+  savage: {
+    title:"Savage Worlds",
+    short:"Savage Worlds",
+    icon:"💥",
+    description:`
+      <p>Ты пришёл играть, а не три часа выбирать
+      между двумя почти одинаковыми способностями.
+      Тебе нужны динамика, неожиданные решения
+      и приключения без лишних церемоний.</p>
+      <p><b>Твой выбор — Savage Worlds.</b></p>
+      <p>Быстрые сцены, яркие герои,
+      эффектные сражения и возможность
+      отправиться практически в любой жанр.</p>
+      <p>Дикие приключения ждут!
+      Главное — не забывай, что кубики иногда
+      живут собственной жизнью.</p>
+    `
+  }
+
+};
+
+// Десять вопросов
+
+const questions = [
+
+{
+  q:"🎁 Дед Мороз предлагает исполнить одно желание. Что выбираешь?",
+  hint:"Подумай хорошенько. Второй подарок не предусмотрен.",
+  a:[
+    ["Хочу стать легендарным героем и победить дракона!",["dnd","pathfinder"]],
+    ["Хочу узнать тайну, которую никто не должен был раскрыть.",["cthulhu","wod"]],
+    ["Хочу власть, деньги и влияние. Желательно всё сразу.",["vampire","shadowrun"]],
+    ["Хочу просто весело провести время. А там разберёмся!",["savage","wfrp","genesis"]]
+  ]
+},
+
+{
+  q:"🥂 Как выглядит твоя идеальная новогодняя вечеринка?",
+  hint:"Представь, что никто не осудит твой выбор.",
+  a:[
+    ["Большая компания, конкурсы и эпичное приключение.",["dnd","savage"]],
+    ["Закрытый клуб, дорогие напитки и подозрительные личности.",["vampire","wod"]],
+    ["Старинный трактир, кружка эля и сомнительные знакомцы.",["wfrp","pathfinder"]],
+    ["Тихий вечер, загадки, странные книги и свечи.",["cthulhu","genesis","shadowrun"]]
+  ]
+},
+
+{
+  q:"🧦 Ты находишь под ёлкой странный подарок. Внутри...",
+  hint:"И да, возвращать его уже поздно.",
+  a:[
+    ["Волшебный меч. Выглядит дорогим. Немного проклятый.",["dnd","pathfinder"]],
+    ["Старинная книга с символами, от которых болят глаза.",["cthulhu","wod"]],
+    ["Фальшивый паспорт, чип и приглашение на секретную встречу.",["shadowrun","vampire"]],
+    ["Карту неизвестного мира и записку «Разберёшься по пути».",["genesis","savage","wfrp"]]
+  ]
+},
+
+{
+  q:"🎄 Ёлка внезапно оживает и начинает угрожать гостям. Твои действия?",
+  hint:"Ситуация неприятная, но праздничное настроение спасать надо.",
+  a:[
+    ["Достаю оружие. Кто вообще разрешил ёлке ходить?",["dnd","pathfinder"]],
+    ["Пытаюсь понять, кто её оживил и зачем.",["cthulhu","genesis"]],
+    ["Предлагаю ей сделку. У каждого есть своя цена.",["vampire","shadowrun"]],
+    ["Бегу, кричу и надеюсь, что кто-нибудь другой разберётся.",["wfrp","savage","wod"]]
+  ]
+},
+
+{
+  q:"🍗 Что ты готов принести в жертву ради хорошей истории?",
+  hint:"Мастер внимательно слушает твой ответ.",
+  a:[
+    ["Пару часов на изучение правил и развитие персонажа.",["pathfinder","dnd"]],
+    ["Спокойствие, безопасность и остатки рассудка.",["cthulhu","wfrp"]],
+    ["Репутацию, мораль и пару старых друзей.",["vampire","wod"]],
+    ["Всё, что угодно, лишь бы было интересно и динамично.",["savage","shadowrun","genesis"]]
+  ]
+},
+
+{
+  q:"❄️ На улице метель. Вы застряли в неизвестном месте. Что дальше?",
+  hint:"Компания уже начинает нервничать.",
+  a:[
+    ["Организуем экспедицию и найдём путь домой.",["dnd","pathfinder"]],
+    ["Ищем следы, улики и выясняем, кто здесь был до нас.",["cthulhu","wod"]],
+    ["Найдём местных и попробуем договориться. Или надавить.",["vampire","shadowrun"]],
+    ["Посмотрим, что будет. Может, это начало великого приключения.",["savage","genesis","wfrp"]]
+  ]
+},
+
+{
+  q:"🎅 Тебя пригласили на тайную встречу в полночь. Кто организатор?",
+  hint:"От ответа зависит, насколько хорошо ты будешь спать.",
+  a:[
+    ["Король, который собирает отряд для спасения королевства.",["dnd","pathfinder"]],
+    ["Странный учёный, который слишком много знает.",["cthulhu","genesis"]],
+    ["Влиятельный человек, о котором нельзя говорить вслух.",["vampire","wod"]],
+    ["Представитель корпорации с очень выгодным контрактом.",["shadowrun","savage","wfrp"]]
+  ]
+},
+
+{
+  q:"🕯️ Какой тост ты произнесёшь в новогоднюю ночь?",
+  hint:"Главное — не испортить атмосферу.",
+  a:[
+    ["За великие подвиги и славные победы!",["dnd","pathfinder"]],
+    ["За истину, какой бы страшной она ни была.",["cthulhu","wod"]],
+    ["За власть, влияние и то, чтобы никто ничего не узнал.",["vampire","shadowrun"]],
+    ["За приключения, друзей и возможность попробовать что-то новое!",["genesis","savage","wfrp"]]
+  ]
+},
+
+{
+  q:"🎲 Какой подарок от мастера ты бы хотел получить?",
+  hint:"Нет, новый набор кубиков не считается. Хотя...",
+  a:[
+    ["Море возможностей для прокачки моего персонажа.",["pathfinder","dnd"]],
+    ["Интересную тайну, которую предстоит раскрыть.",["cthulhu","wod"]],
+    ["Сложную интригу и возможность переиграть всех.",["vampire","shadowrun"]],
+    ["Неожиданное приключение, где можно импровизировать.",["savage","genesis","wfrp"]]
+  ]
+},
+
+{
+  q:"🎆 Каким ты видишь свой 2027 год?",
+  hint:"Это твой шанс повлиять на судьбу.",
+  a:[
+    ["Годом героических подвигов и новых достижений!",["dnd","pathfinder"]],
+    ["Годом открытий, загадок и невероятных тайн.",["cthulhu","wod"]],
+    ["Годом больших амбиций, интриг и новых знакомств.",["vampire","shadowrun"]],
+    ["Годом ярких историй, веселья и безумных идей!",["savage","genesis","wfrp"]]
+  ]
+}
+
+];
+
+let currentQuestion = 0;
+let scores = {};
+let finalWinner = null;
+
+function resetScores() {
+  scores = {};
+  Object.keys(systems).forEach(key => scores[key] = 0);
+}
+
+function showQuestion() {
+  const question = questions[currentQuestion];
+
+  const percent = Math.round(
+    ((currentQuestion + 1) / questions.length) * 100
+  );
+
+  document.getElementById("question-number").textContent =
+    `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+
+  document.getElementById("percentage").textContent = percent + "%";
+  document.getElementById("progress-bar").style.width = percent + "%";
+
+  document.getElementById("question").textContent = question.q;
+  document.getElementById("hint").textContent = question.hint;
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  question.a.forEach(answer => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer[0];
+
+    button.addEventListener("click", () => {
+      answer[1].forEach(system => scores[system]++);
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    answers.appendChild(button);
+  });
+}
+
+// Галерея всех систем
+
+function buildGallery() {
+  const gallery = document.getElementById("system-gallery");
+  gallery.innerHTML = "";
+
+  Object.entries(systems).forEach(([key, system]) => {
+    const item = document.createElement("div");
+    item.className = "system-card";
+
+    const emoji = document.createElement("span");
+    emoji.className = "emoji";
+    emoji.textContent = system.icon;
+
+    const name = document.createElement("span");
+    name.textContent = system.short;
+
+    item.append(emoji, name);
+    gallery.appendChild(item);
+  });
+}
+
+// Вывод результата
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result-screen").classList.remove("hidden");
+
+  // Находим максимальное количество баллов
+  const maxScore = Math.max(...Object.values(scores));
+
+  // Если несколько систем набрали одинаковое число баллов,
+  // выбираем одну случайным образом
+  const winners = Object.keys(scores).filter(
+    key => scores[key] === maxScore
+  );
+
+  finalWinner = winners[
+    Math.floor(Math.random() * winners.length)
+  ];
+
+  const winner = systems[finalWinner];
+
+  document.getElementById("result-icon").textContent = winner.icon;
+  document.getElementById("result-title").textContent = winner.title;
+  document.getElementById("art-name").textContent = winner.title;
+  document.getElementById("result-description").innerHTML =
+    winner.description;
+
+  document.getElementById("result-art").className =
+    "art " + finalWinner;
+
+  document.getElementById("share-status").textContent = "";
+
+  document.getElementById("result-screen").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+// Поделиться результатом
+
+async function shareResult() {
+  if (!finalWinner) return;
+
+  const winner = systems[finalWinner];
+
+  const shareText =
+    `🎲 В 2027 году мне стоит попробовать ${winner.title}!\n\n` +
+    `Я прошёл новогодний тест от Настольников. ` +
+    `А какая НРИ-система ждёт тебя в новом году?`;
+
+  const shareData = {
+    title:"Мой НРИ-результат на 2027 год",
+    text:shareText,
+    url:window.location.href
+  };
+
+  const status = document.getElementById("share-status");
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      status.textContent = "✨ Спасибо, что делишься результатом!";
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(
+        shareText + "\n" + window.location.href
+      );
+      status.textContent =
+        "🎉 Текст результата и ссылка скопированы!";
+    } else {
+      status.textContent =
+        "Скопируй текст результата: " + shareText;
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      status.textContent =
+        "Не удалось открыть меню отправки. Попробуй скопировать результат вручную.";
+    }
+  }
+}
+
+// Начать заново
+
+function restartQuiz() {
+  currentQuestion = 0;
+  finalWinner = null;
+  resetScores();
+
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+
+  showQuestion();
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+}
+
+resetScores();
+buildGallery();
+showQuestion();
+
+</script>
+
+</body>
+</html>
